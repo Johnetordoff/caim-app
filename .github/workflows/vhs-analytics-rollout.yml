@@ -1,0 +1,38 @@
+name: VHS Ark | Analytics instrumentation rollout
+on:
+  workflow_dispatch:
+  push:
+    branches: [preview/vhs-ark-20261209]
+    paths:
+      - .github/workflows/vhs-analytics-rollout.yml
+      - scripts/rollout_vhs_metrics.py
+permissions:
+  contents: write
+jobs:
+  instrument:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instrument 217 public pages, fail closed
+        env:
+          VHS_ARK_CF_BEACON_TOKEN: ${{ vars.VHS_ARK_CF_BEACON_TOKEN }}
+          VHS_ARK_GA4_MEASUREMENT_ID: ${{ vars.VHS_ARK_GA4_MEASUREMENT_ID }}
+        run: python3 scripts/rollout_vhs_metrics.py
+      - name: Smoke-test VHS Ark analytics and player integrity
+        run: |
+          python3 -m py_compile scripts/rollout_vhs_metrics.py
+          grep -q 'VHSArkMetrics' public/metrics.js
+          grep -q 'window.VHSArkMetrics' public/site.js
+          grep -q 'vhs-analytics-notice' public/styles.css
+          grep -q 'src="metrics.js"' public/index.html
+          grep -q 'src="../../metrics.js"' public/films/7OUjM2IAI9o/index.html
+      - name: Publish updated static pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/
+          if ! git diff --cached --quiet; then
+            git commit -m "Deploy privacy-aware VHS Ark analytics instrumentation"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push
+          fi

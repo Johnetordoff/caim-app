@@ -131,3 +131,12 @@ h2{font:800 clamp(30px,3.6vw,47px)/1.14 Georgia,serif;color:#43362d;letter-spaci
 @media(max-width:640px){.topbar{margin:7px 7px 0;padding:10px;gap:8px}.brand-mark{font-size:18px}.brand-name{font-size:23px}.topbar nav{margin-left:auto;gap:3px}.topbar nav a{font-size:10px;padding:7px}.topbar nav a:last-child{display:none}.hero{padding:30px 17px 22px}.hero h1{font-size:clamp(38px,10.2vw,58px)}.hero p{font-size:14px}.eyebrow{font-size:10px}.living-room-art{padding:11px 8px 10px}.room-television{padding:10px;border-width:6px}.room-screen{min-height:140px;border-width:7px}.room-vcr{font-size:9px;padding:7px;height:41px}.room-tapes{gap:4px}.collection{padding:24px 14px}.cards{grid-template-columns:1fr}.section-line{align-items:start;flex-direction:column}.search-wrap input{font-size:12px}.ending{padding:22px 16px}.film-page,.support-page{padding:17px 13px}.film-grid{gap:20px}.film-copy h1{font-size:clamp(35px,9.8vw,54px)}.video-stage{padding:6px;border-width:5px;border-bottom-width:14px}.video-stage iframe{min-height:165px}.film-action-bar{flex-direction:column;align-items:stretch}.film-action-bar .button{width:100%}.metadata div{font-size:10px}.next-tapes{flex-direction:column}.next-tapes a{text-align:center}}
 @media(max-width:370px){.topbar nav{width:100%;margin-left:0}.room-screen strong{font-size:23px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Analytics consent only appears if owner configures a GA4 ID. */
+.vhs-analytics-notice{position:fixed;z-index:40;bottom:12px;left:50%;transform:translateX(-50%);
+width:min(650px,calc(100% - 24px));background:#f7f0e2;color:#332d27;border:2px solid #72614d;
+box-shadow:0 8px 35px #0005;padding:12px 17px;font:13px/1.55 Verdana,sans-serif}
+.vhs-analytics-notice p{margin:0 0 10px}.vhs-analytics-notice div{display:flex;gap:8px;flex-wrap:wrap}
+.vhs-analytics-notice button{background:#dfdbd0;color:#302b26;border:2px outset #b5ad9c;
+padding:7px 12px;cursor:pointer;font:700 12px Verdana,sans-serif}
+.vhs-analytics-notice button:first-child{background:#768678;color:#fff}
