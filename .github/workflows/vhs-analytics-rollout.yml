@@ -16,7 +16,7 @@ jobs:
       - name: Instrument 217 public pages, fail closed
         env:
           VHS_ARK_CF_BEACON_TOKEN: ${{ vars.VHS_ARK_CF_BEACON_TOKEN }}
-          VHS_ARK_GA4_MEASUREMENT_ID: ${{ vars.VHS_ARK_GA4_MEASUREMENT_ID }}
+          VHS_ARK_GA4_MEASUREMENT_ID: ${{ vars.VHS_ARK_GA4_MEASUREMENT_ID || 'G-Q22Z5HWF0G' }}
         run: python3 scripts/rollout_vhs_metrics.py
       - name: Smoke-test VHS Ark analytics and player integrity
         run: |
