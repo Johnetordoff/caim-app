@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Idempotent VHS Ark ad placeholder rollout for the static, noindex Render preview.
+"""Idempotent VHS Ark ad-safe retro VHS 90s branding rollout for the static, noindex Render preview.
 
 This never enables ad-network JavaScript or payment collection.
 """
@@ -26,13 +26,20 @@ for path in paths:
         page = page.replace(player, top + player, 1)
         path.write_text(page, encoding="utf-8")
         updated += 1
+    # 1990s video-club branding. Preserve YouTube player, original links, noindex and ad placeholders.
+    page = (page.replace('content="#100f10"', 'content="#ffe6bd"')
+                 .replace('THE MAGNETIC MEMORY PROJECT', 'THE VIDEO CLUB THAT NEVER CLOSED')
+                 .replace('PLAY IT BACK. KEEP IT ALIVE.', 'BE KIND. REWIND. REPEAT.'))
     if (page.count('class="ad-slot"') != 2
             or page.index('data-ad-placement="above-video"') > page.index(player)
             or page.rindex('class="ad-slot"') < page.index(player)):
         raise SystemExit(f"Invalid top/bottom ad layout: {path}")
+    if 'content="#100f10"' in page:
+        raise SystemExit(f"Old dark theme meta persists: {path}")
+    if page != path.read_text(encoding="utf-8"):
+        path.write_text(page, encoding="utf-8")
+        updated += 1
 style = CSS.read_text(encoding="utf-8")
-marker = "/* VHS Ark preview top ad slot (outside player). */"
-if marker not in style:
-    style += '\n' + marker + '\n' + '.film-page > .ad-slot[data-ad-placement="above-video"]{margin:28px auto 10px;min-height:98px;max-width:980px;background:#151416}\n' + '@media(max-width:630px){.film-page > .ad-slot[data-ad-placement="above-video"]{margin:20px auto 8px;min-height:86px}}\n'
-    CSS.write_text(style, encoding="utf-8")
-print(f"Verified {len(paths)} film pages with separate above-video and below-video ad placeholders; updated {updated}")
+if "VIDEO CLUB '95" not in style or "color-scheme:dark" in style:
+    raise SystemExit("Vintage video-club stylesheet missing or dark theme came back")
+print(f"Verified {len(paths)} 90s-style film pages with separate above/below video ad placeholders; updated {updated}")

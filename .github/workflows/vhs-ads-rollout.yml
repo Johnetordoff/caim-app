@@ -1,10 +1,12 @@
-name: VHS Ark preview ad-slot rollout
+name: VHS Ark 90s video-club preview QA
 on:
   push:
     branches:
       - preview/vhs-ark-20261209
     paths:
       - .github/workflows/vhs-ads-rollout.yml
+      - scripts/rollout_vhs_ads.py
+      - scripts/qa_vhs_preview.py
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,12 +22,14 @@ jobs:
           python-version: '3.13'
       - name: Validate and add both ad placeholders to 215 pages
         run: python scripts/rollout_vhs_ads.py
+      - name: Verify archive structure, ad slots and 90s theme
+        run: python scripts/qa_vhs_preview.py
       - name: Commit public-only changes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add public/films/ public/styles.css
           if ! git diff --cached --quiet; then
-            git commit -m "Activate two ad placeholders across VHS Ark preview pages"
+            git commit -m "Refresh 215 film pages for 90s VHS video-club design"
             git push
           fi
