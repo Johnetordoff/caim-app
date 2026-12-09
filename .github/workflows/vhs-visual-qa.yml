@@ -6,6 +6,7 @@ on:
       - .github/workflows/vhs-visual-qa.yml
       - public/styles.css
       - public/index.html
+      - public/films/**
       - scripts/qa_vhs_preview.py
   workflow_dispatch:
 permissions:
