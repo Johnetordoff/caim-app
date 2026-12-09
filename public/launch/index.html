@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#e6dac5">
+<title>VHS Ark — Publish Control</title>
+<style>
+:root{color-scheme:light;--ink:#332c26;--wall:#e7deca;--paper:#f8f3e8;--wood:#74573f;--sage:#718475}
+*{box-sizing:border-box}body{margin:0;background:repeating-linear-gradient(90deg,#e8dfcd 0 3px,#e1d5bf 3px 45px);color:var(--ink);font:15px/1.6 Verdana,Arial,sans-serif}
+main{max-width:900px;margin:30px auto;padding:23px;background:var(--paper);border:1px solid #b8a997;border-top:9px solid var(--wood);box-shadow:5px 8px 18px #48352633}
+header{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+h1,h2{font-family:Georgia,serif}h1{font-size:clamp(29px,6vw,44px);line-height:1.18;margin:18px 0}
+h2{font-size:23px;margin:4px 0 8px}.eyebrow{font:700 12px "Courier New",monospace;letter-spacing:.8px;color:#655544}
+p{margin:8px 0 14px}.status{border:1px solid #b4b09e;background:#ebeee5;padding:14px 18px;margin:22px 0}.status strong{color:#3e6552}
+.steps{display:grid;gap:17px;margin:21px 0}.step{padding:16px;background:#f0ebdf;border:1px solid #c7b9a5}
+.step p{font-size:14px}.num{font:bold 12px "Courier New",monospace;color:#675542}
+code{display:block;padding:10px;background:#dedbcf;color:#302d2b;white-space:pre-wrap;overflow-wrap:anywhere}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+a.button,button{display:inline-block;padding:10px 13px;border:2px outset #b6b3a5;background:#d6d8ca;color:#292b27;text-decoration:none;font:700 13px Verdana,Arial,sans-serif;cursor:pointer}
+a.button.primary{background:#728473;color:white;border-color:#667666}
+button:focus-visible,a:focus-visible{outline:3px solid #1d5773;outline-offset:3px}
+.note{padding:15px 18px;background:#e5dfd3;border-left:4px solid #9c8365}
+footer{border-top:1px solid #b8aa95;margin-top:25px;padding-top:14px;font:11px "Courier New",monospace}
+@media(max-width:620px){main{margin:8px;padding:14px}.step{padding:13px}.actions{flex-direction:column}.actions .button,.actions button{width:100%;text-align:center}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="eyebrow">VHS ARK · OWNER'S PUBLISHING DESK · 1994 EDITION</span><a href="../" class="button">← Back to the tape shelf</a></header>
+<h1>Put VHS Ark on the internet.</h1>
+<p>The site <strong>is already public</strong>. This desk is for connecting your own address and finishing the commercial launch.</p>
+<div class="status"><strong>PUBLIC PREVIEW: DEPLOYED ON RENDER</strong><div><a href="https://vhs-ark-preview.onrender.com/" rel="noopener">https://vhs-ark-preview.onrender.com/</a></div><small>Custom domain and ad-service approval are separate tasks. This page does not perform account changes or collect passwords.</small></div>
+<section class="steps">
+<div class="step"><div class="num">STEP 1 · RENDER DOMAIN</div><h2>Tell Render your website's name</h2>
+<p>Open this exact VHS Ark service. In <strong>Settings → Custom Domains</strong>, choose <strong>Add Custom Domain</strong> and enter <code>vhsark.johntordoff.com</code>.</p>
+<div class="actions"><a class="button primary" href="https://dashboard.render.com/static/srv-dcclgjff3r2c73fvhp3g" rel="noopener" target="_blank">Open the correct Render service</a><button data-copy="vhsark.johntordoff.com">Copy domain name</button></div></div>
+<div class="step"><div class="num">STEP 2 · CLOUDFLARE DNS</div><h2>Connect the address to Render</h2>
+<p>In the existing <strong>johntordoff.com</strong> zone, add this record. Leave the Cloudflare proxy off for verification (gray cloud).</p>
+<code>Type: CNAME
+Name: vhsark
+Target: vhs-ark-preview.onrender.com
+Proxy: DNS only
+TTL: Auto</code>
+<div class="actions"><a class="button primary" href="https://dash.cloudflare.com/" rel="noopener" target="_blank">Open Cloudflare DNS</a><button data-copy="vhs-ark-preview.onrender.com">Copy CNAME target</button></div></div>
+<div class="step"><div class="num">STEP 3 · CONFIRM HTTPS</div><h2>Verify it in Render</h2>
+<p>Return to the Render domain section and click Verify. After Render issues the TLS certificate, check the homepage and at least one film page on your custom domain.</p>
+<div class="actions"><a class="button" href="https://vhsark.johntordoff.com/" rel="noopener" target="_blank">Test custom domain</a><a class="button" href="https://vhsark.johntordoff.com/films/7OUjM2IAI9o/" rel="noopener" target="_blank">Test sample film</a></div></div>
+<div class="step"><div class="num">AUTOMATIC OPTION · NO COPY/PASTE OF TOKENS IN CHAT</div><h2>Run the one-workflow publisher</h2>
+<p>A tested Python tool in the private project can register the domain and add the DNS record. It requires three securely stored GitHub Actions secrets, then a single workflow run with <strong>apply=true</strong>. It refuses unexpected DNS conflicts and likely extra charges.</p>
+<div class="actions"><a class="button primary" href="https://github.com/Johnetordoff/VHS-Ark/actions/workflows/vhs-ark-domain.yml" rel="noopener" target="_blank">Open publisher workflow</a><a class="button" href="https://github.com/Johnetordoff/VHS-Ark/blob/main/docs/PUBLISH_NOW.md" target="_blank" rel="noopener">Read automated setup instructions</a></div></div>
+</section>
+<div class="note"><strong>Advertising &amp; income:</strong> VHS Ark currently shows two ad placeholders per film page, not paid advertising. For live ads, a website-specific approved publisher account, permitted commercial use of the videos, privacy/consent, and original editorial value are required. The staged preview is also marked noindex until a production SEO release.</div>
+<footer>VHS ARK · BE KIND. REWIND. CHECK THE BUILD. · This page never stores an API key.</footer>
+</main>
+<script>
+document.querySelectorAll("button[data-copy]").forEach(button=>button.addEventListener("click",async()=>{
+try {await navigator.clipboard.writeText(button.dataset.copy);button.textContent="Copied!";}
+catch (_) {button.textContent="Copy unavailable — select the text above";}
+}));
+</script>
+</body></html>
