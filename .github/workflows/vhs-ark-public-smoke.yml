@@ -16,7 +16,7 @@ jobs:
         run: |
           set -eu
           BASE='https://vhs-ark-preview.onrender.com'
-          for path in '/' '/films/7OUjM2IAI9o/' '/launch/'; do
+          for path in '/' '/films/7OUjM2IAI9o/' '/launch/' '/launch/metrics/'; do
             echo "Public GET: $BASE$path"
             curl --retry 8 --retry-delay 3 --retry-connrefused --fail --silent --show-error --location --max-time 30 "$BASE$path" > /tmp/vhs-current.html
             test -s /tmp/vhs-current.html
@@ -24,6 +24,10 @@ jobs:
             if [ "$path" = '/launch/' ]; then
               grep -q 'vhsark.johntordoff.com' /tmp/vhs-current.html
               grep -q 'Copy CNAME target' /tmp/vhs-current.html
+            fi
+            if [ "$path" = '/launch/metrics/' ]; then
+              grep -q 'VHS Ark audience metrics' /tmp/vhs-current.html || grep -q 'VHS Ark audience metrics' /tmp/vhs-current.html
+              grep -q 'Search Console' /tmp/vhs-current.html
             fi
             if [ "$path" = '/films/7OUjM2IAI9o/' ]; then
               grep -q 'data-ad-placement="above-video"' /tmp/vhs-current.html
@@ -35,4 +39,7 @@ jobs:
           done
           curl --retry 8 --retry-delay 3 --retry-connrefused --fail --silent --show-error --location --max-time 30 "$BASE/styles.css" > /tmp/vhs-live.css
           grep -q 'THE LIVING ROOM, 1994' /tmp/vhs-live.css
+          curl --retry 8 --retry-delay 3 --fail --silent --show-error --location --max-time 30 "$BASE/metrics.js" >/tmp/vhs-metrics.js
+          grep -q 'VHSArkMetrics' /tmp/vhs-metrics.js
+          grep -q 'vhs-analytics-notice' /tmp/vhs-live.css
           echo 'PASS: public CSS matches 1994 living-room release'
