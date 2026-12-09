@@ -140,3 +140,16 @@ box-shadow:0 8px 35px #0005;padding:12px 17px;font:13px/1.55 Verdana,sans-serif}
 .vhs-analytics-notice button{background:#dfdbd0;color:#302b26;border:2px outset #b5ad9c;
 padding:7px 12px;cursor:pointer;font:700 12px Verdana,sans-serif}
 .vhs-analytics-notice button:first-child{background:#768678;color:#fff}
+
+/* The original CSS illustration remains visible if the photograph cannot load. */
+.living-room-art {
+  aspect-ratio: 1;
+  contain: size;
+}
+.living-room-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("launch/assets/vhs-ark-tv.webp") center / cover no-repeat;
+  pointer-events: none;
+}
