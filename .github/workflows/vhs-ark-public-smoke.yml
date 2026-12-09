@@ -1,0 +1,38 @@
+name: VHS Ark public HTTP smoke test
+on:
+  push:
+    branches:
+      - preview/vhs-ark-20261209
+    paths:
+      - .github/workflows/vhs-ark-public-smoke.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-public:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify actual public HTTPS pages (not just a Render build status)
+        run: |
+          set -eu
+          BASE='https://vhs-ark-preview.onrender.com'
+          for path in '/' '/films/7OUjM2IAI9o/' '/launch/'; do
+            echo "Public GET: $BASE$path"
+            curl --retry 8 --retry-delay 3 --retry-connrefused --fail --silent --show-error --location --max-time 30 "$BASE$path" > /tmp/vhs-current.html
+            test -s /tmp/vhs-current.html
+            grep -qi 'VHS Ark' /tmp/vhs-current.html
+            if [ "$path" = '/launch/' ]; then
+              grep -q 'vhsark.johntordoff.com' /tmp/vhs-current.html
+              grep -q 'Copy CNAME target' /tmp/vhs-current.html
+            fi
+            if [ "$path" = '/films/7OUjM2IAI9o/' ]; then
+              grep -q 'data-ad-placement="above-video"' /tmp/vhs-current.html
+              grep -q 'youtube-nocookie.com/embed/' /tmp/vhs-current.html
+              count=$(grep -o 'class="ad-slot"' /tmp/vhs-current.html | wc -l)
+              test "$count" -eq 2
+            fi
+            echo "PASS: $path"
+          done
+          curl --retry 8 --retry-delay 3 --retry-connrefused --fail --silent --show-error --location --max-time 30 "$BASE/styles.css" > /tmp/vhs-live.css
+          grep -q 'THE LIVING ROOM, 1994' /tmp/vhs-live.css
+          echo 'PASS: public CSS matches 1994 living-room release'
