@@ -27,7 +27,7 @@ for path in paths:
         path.write_text(page, encoding="utf-8")
         updated += 1
     # 1990s video-club branding. Preserve YouTube player, original links, noindex and ad placeholders.
-    page = (page.replace('content="#100f10"', 'content="#ffe6bd"')
+    page = (page.replace('content="#100f10"', 'content="#e6dac5"')
                  .replace('THE MAGNETIC MEMORY PROJECT', 'THE VIDEO CLUB THAT NEVER CLOSED')
                  .replace('PLAY IT BACK. KEEP IT ALIVE.', 'BE KIND. REWIND. REPEAT.'))
     if (page.count('class="ad-slot"') != 2
@@ -40,6 +40,6 @@ for path in paths:
         path.write_text(page, encoding="utf-8")
         updated += 1
 style = CSS.read_text(encoding="utf-8")
-if "VIDEO CLUB '95" not in style or "color-scheme:dark" in style:
+if "THE LIVING ROOM, 1994" not in style or "color-scheme:dark" in style:
     raise SystemExit("Vintage video-club stylesheet missing or dark theme came back")
 print(f"Verified {len(paths)} 90s-style film pages with separate above/below video ad placeholders; updated {updated}")

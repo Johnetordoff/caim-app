@@ -1,9 +1,12 @@
-name: VHS Ark 90s visual screenshots
+name: VHS Ark living-room mobile and desktop screenshots
 on:
   push:
     branches: [preview/vhs-ark-20261209]
     paths:
       - .github/workflows/vhs-visual-qa.yml
+      - public/styles.css
+      - public/index.html
+      - scripts/qa_vhs_preview.py
   workflow_dispatch:
 permissions:
   contents: read
