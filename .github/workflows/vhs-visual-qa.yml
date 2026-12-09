@@ -1,0 +1,33 @@
+name: VHS Ark 90s visual screenshots
+on:
+  push:
+    branches: [preview/vhs-ark-20261209]
+    paths:
+      - .github/workflows/vhs-visual-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate film catalog and vintage styling
+        run: python3 scripts/qa_vhs_preview.py
+      - name: Capture mobile and desktop Chrome screenshots
+        run: |
+          mkdir -p visual-qa
+          python3 -m http.server 8765 --directory public > /tmp/vhs-http.log 2>&1 &
+          sleep 2
+          google-chrome --version
+          timeout 35 google-chrome --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=390,844 --virtual-time-budget=2000 --screenshot="$PWD/visual-qa/home-mobile.png" http://127.0.0.1:8765/
+          timeout 35 google-chrome --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=1280,900 --virtual-time-budget=2000 --screenshot="$PWD/visual-qa/home-desktop.png" http://127.0.0.1:8765/
+          timeout 35 google-chrome --headless=new --no-sandbox --disable-gpu --disable-dev-shm-usage --hide-scrollbars --window-size=390,844 --virtual-time-budget=2000 --screenshot="$PWD/visual-qa/film-mobile.png" http://127.0.0.1:8765/films/7OUjM2IAI9o/
+          test -s visual-qa/home-mobile.png
+          test -s visual-qa/home-desktop.png
+          test -s visual-qa/film-mobile.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vhs-ark-retro-visual-qa
+          path: visual-qa/*.png
+          retention-days: 7
