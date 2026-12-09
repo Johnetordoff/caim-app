@@ -28,6 +28,7 @@ for path in paths:
         updated += 1
     # 1990s video-club branding. Preserve YouTube player, original links, noindex and ad placeholders.
     page = (page.replace('content="#100f10"', 'content="#e6dac5"')
+                 .replace('content="#ffe6bd"', 'content="#e6dac5"')
                  .replace('THE MAGNETIC MEMORY PROJECT', 'THE VIDEO CLUB THAT NEVER CLOSED')
                  .replace('PLAY IT BACK. KEEP IT ALIVE.', 'BE KIND. REWIND. REPEAT.'))
     if (page.count('class="ad-slot"') != 2
