@@ -46,9 +46,10 @@
       }
     });
   };
-  let accepted=false;
-  try{accepted=localStorage.getItem(key)==="yes"}catch(_){}
-  if(accepted){launch();return}
+  let choice="";
+  try{choice=localStorage.getItem(key)||""}catch(_){}
+  if(choice==="yes"){launch();return}
+  if(choice==="no")return;
   // No GA4 libraries or identifiers are transmitted unless visitors opt in.
   const notice=document.createElement("div");
   notice.setAttribute("role","region");
