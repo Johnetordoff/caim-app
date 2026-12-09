@@ -1,0 +1,31 @@
+name: VHS Ark preview ad-slot rollout
+on:
+  push:
+    branches:
+      - preview/vhs-ark-20261209
+    paths:
+      - .github/workflows/vhs-ads-rollout.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish-slots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Validate and add both ad placeholders to 215 pages
+        run: python scripts/rollout_vhs_ads.py
+      - name: Commit public-only changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/films/ public/styles.css
+          if ! git diff --cached --quiet; then
+            git commit -m "Activate two ad placeholders across VHS Ark preview pages"
+            git push
+          fi
