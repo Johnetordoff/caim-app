@@ -12,3 +12,7 @@
 .source-list{padding-left:18px;color:var(--green);font-size:13px}
 .source-list a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:630px){.film-action-bar{align-items:stretch;flex-direction:column}.film-action-bar .button{width:100%}.video-stage{padding:6px;margin:22px auto}.video-stage iframe{min-height:160px}}
+
+/* VHS Ark preview top ad slot (outside player). */
+.film-page > .ad-slot[data-ad-placement="above-video"]{margin:28px auto 10px;min-height:98px;max-width:980px;background:#151416}
+@media(max-width:630px){.film-page > .ad-slot[data-ad-placement="above-video"]{margin:20px auto 8px;min-height:86px}}
