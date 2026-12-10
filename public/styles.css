@@ -153,3 +153,37 @@ padding:7px 12px;cursor:pointer;font:700 12px Verdana,sans-serif}
   background: url("launch/assets/vhs-ark-tv.webp") center / cover no-repeat;
   pointer-events: none;
 }
+
+/* Birding tape player and species references */
+.bird-compare{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(16rem,1fr);align-items:start;gap:1.25rem;margin:1.25rem 0}
+.bird-compare>.video-stage{width:100%;max-width:none;box-sizing:border-box;margin:0}
+.bird-panel,.bird-index{box-sizing:border-box;min-width:0;padding:1.25rem;background:#faf7ef;color:#252820;border:1px solid #b7b5a1;border-top:4px solid #455b40;border-radius:5px;line-height:1.45;overflow-wrap:anywhere}
+.bird-panel h2,.bird-index h2,.bird-index h3{margin:0;color:#263b2b;font:700 1.45rem/1.15 Georgia,serif;text-transform:none;letter-spacing:normal}
+.bird-index h3{margin-top:1.5rem;font-size:1.2rem}
+.bird-panel p,.bird-index p{margin:.65rem 0;color:#30382e;font:inherit}
+.bird-panel .bird-basis,.bird-panel small,.bird-index small{color:#4c5949;font-size:.85rem}
+.bird-panel a,.bird-index a{color:#184d58;text-decoration:underline;text-underline-offset:.18em}
+.bird-panel a:hover,.bird-index a:hover{color:#783b13}
+.bird-panel a:focus-visible,.bird-index a:focus-visible{outline:2px solid #784a18;outline-offset:2px}
+.bird-guide-links{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.9rem}
+.bird-panel .bird-guide-links{margin:.35rem 0}
+.bird-identifications,.bird-index-list,.bird-tapes,.bird-other{list-style:none;margin:0;padding:0}
+.bird-identifications>li,.bird-index-row,.bird-other>li{padding:.75rem 0;border-top:1px solid #cfcec0}
+.bird-identifications i,.bird-index-row i,.bird-tapes small,.bird-other small{display:block}
+.bird-identifications i,.bird-index-row i{color:#495345;font-size:.95rem}
+.bird-index{margin:1rem 0;scroll-margin-top:1.5rem}
+.bird-index-row{display:grid;grid-template-columns:minmax(6rem,.5fr) minmax(0,1.5fr) minmax(11rem,1fr);gap:1rem}
+.bird-index-row>.bird-guide-links{align-content:start}
+.bird-tapes li+li{margin-top:.45rem}
+@media(min-width:801px){.bird-panel{max-height:34rem;overflow:auto}}
+@media(max-width:800px){.bird-compare,.bird-index-row{grid-template-columns:1fr}.bird-compare{gap:.75rem}.bird-index-row{gap:.5rem}.bird-panel,.bird-index{padding:1rem}}
+.bird-when{font-variant-numeric:tabular-nums}
+.bird-play{display:inline-block;margin-left:.3em;font-size:.83rem}
+.bird-panel h3{color:#263b2b;font:700 1.1rem/1.2 Georgia,serif}
+.bird-index-row .bird-tapes{margin-top:.35rem;font-size:.88rem}
+.bird-picker{margin:1rem 0;padding:.85rem 0;border-block:1px solid #cfcec0}
+.bird-picker label,.bird-picker select,.bird-picker i{display:block}
+.bird-picker label{font-weight:700}
+.bird-picker select{width:100%;min-height:2.6rem;margin:.25rem 0 .5rem;border:1px solid #777d6d;border-radius:4px;padding:.35rem;background:#fffef8;color:#263b2b;font:inherit}
+.bird-picker select:focus-visible{outline:2px solid #784a18;outline-offset:2px}
+.bird-picker .bird-when{margin:.3rem 0}
