@@ -1,93 +1,63 @@
+# Caim application
 
-# Caim app
+A personal fork of [caim-org/caim-app](https://github.com/caim-org/caim-app), a Django application for animal listings and adoption workflows. The fork is a development checkout, not a claim to operate the upstream service.
 
+## Features and architecture
 
-### Static and media
+- Animal records, search and user shortlists.
+- Plain-text comments: the author or a staff user can edit or delete a comment.
+- Django templates with Bootstrap, jQuery, HTMX, and LightSlider for the frontend.
+- PostgreSQL/PostGIS and geospatial support; optional media storage and image resizing.
 
-These are all hosted on an S3 bucket. Configured with the `MEDIA_USE_S3` env var.
-
-### Image CDN / resizing
-
-We wanted to use an external image resize service in order to avoid load on the main server (hence we rejected sorl-thumnail etc).
-
-We use imagekit.io for the image transforms. However because imagekit has limited free bandwidth, we put amazon cloudfront in front of it. Thus repeat images should be served by cloudfront for very cheap bandwidth, but transforms are processed by imagekit.
-
-Imagekit is configured to use the media S3 bucket as an origin. Ask Al for imagekit login.
-
-We have a macro that converts the django media URL to the correct imagekit + cloudfront one.
-
-```
-<img src="{{ image.photo.url|image_resize:'800x500 max' }}" />
-```
-
-This is configured by 2 settings:
-- IMAGE_RESIZE_ORIGIN - The django media root (the photo storage S3 bucket hostname) to be replaced
-- IMAGE_RESIZE_CDN - The root of the AWS cloudfront distribution in front of imagekit
-
-### Avatars
-
-User avatars are powered by https://django-avatar.readthedocs.io/en/stable/
-
-### Comments
-
-Each Animal record can have many AnimalComments. Each comment belongs to a user. Comments are plaintext, and processed with `urlizetrunc` and `linebreaks`.
-
-Comments can be edited and deleted. A comment can be edited or deleted by the comment author or a staff user.
-
-In the future we might want to add extra logic here, e.g. a comment can be edited for X minutes by the author. Also we might want nested comments.
-
-### Shortlist
-
-A user can shortlist many animals. Powered by a simple API to set and upset the shortlist status for a given animal.
-
-### Frontend
-
-The app is rendered as Django templates.
-
-CSS styling based on the bootstrap framework.
-
-We use a mix of good old jQuery and HTMX for interactivity.
-
-Slideshow is https://github.com/sachinchoolur/lightslider. Just copied the dist folder into static for ease.
-
+| Area | Source |
+| --- | --- |
+| Django settings and routes | [caim/](caim/) |
+| Models, views, forms and search | [caim_base/](caim_base/) |
+| Templates and assets | [templates](caim_base/templates/), [static](caim_base/static/) |
+| Tests and migrations | [tests](caim_base/tests/), [migrations](caim_base/migrations/) |
+| Local stack | [Dockerfile](Dockerfile), [docker-compose.yml](docker-compose.yml), [requirements.txt](requirements.txt) |
+| Contributor and agent workflow | [AGENTS.md](AGENTS.md) |
 
 ## Local development
 
-First, you'll need to install the gdal and pango libraries. For Mac OS, this is as easy as `brew install pango gdal`.
+The checked-in Compose file defines a Django service and a PostGIS 14 database. Install Docker with Compose support, then inspect the configuration before starting the services. The defaults are development-only: do not expose them publicly. The current file maps PostgreSQL to host port **5432** and the application to **8000**; resolve port conflicts locally. Its PostGIS image is configured for linux/amd64, which may require emulation on Apple Silicon.
 
-Running the app locally requires:
-
-1. Making a virtual env `mkvirtualenv caim-django` and then `pip install -r requirements.txt`
-2. Running the postgres container via `docker compose up`
-3. Make migrations for built-in Django model changes via `python manage.py makemigrations`
-4. Migrate the database via `python manage.py migrate`
-5. Build test data with `python manage.py shell < seed.py`
-
-After you've set up the app, you can start it by running `./run.sh`.
-
-Notes:
-- The postgres local docker image listenes on port 5434 (rather than the default postgres port of 5432) to avoid clashes if you happen to have postgres running locally on your machine
-
-## How to contribute
-
-We welcome your help! Please browse the attached project and issues for things to work on (more will be added shortly). Please branch off `main`, implement your feature, and send a pull request.
-
-## Hosting
-
-The app is currently hostest on AWS AppRunner.
-
-### Deployment notes
-
-To deploy to the staging site:
-
+```sh
+git clone https://github.com/Johnetordoff/caim-app.git
+cd caim-app
+docker compose config --services
+docker compose up -d postgres
+docker compose run --rm django python manage.py migrate
+docker compose up django
 ```
-1) Login to AWS ECR (need AWS access and correct AWS_PROFILE):
 
-AWS_PROFILE=caim aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 324366619902.dkr.ecr.us-east-1.amazonaws.com
+Open http://localhost:8000 once the development service has started. These commands reflect the checked-in Compose services; a successful clean install has not been established by this documentation update. Inspect [seed.py](seed.py) before loading optional test data, and use it only with a disposable database.
 
-2) Build image and push to staging ECR
-docker buildx build --platform linux/amd64 -t 324366619902.dkr.ecr.us-east-1.amazonaws.com/caim-app-staging:latest --push .
+For native host development, inspect the [Python version file](.python-version) and [requirements](requirements.txt), create an isolated virtual environment, and install GDAL and Pango (on macOS, the original instructions use `brew install pango gdal`). Match database settings to your local PostGIS instance. Run migrations only against the intended development database.
 
-3) Build image and push to prod ECR
-docker buildx build --platform linux/amd64 -t 324366619902.dkr.ecr.us-east-1.amazonaws.com/caim-app-prod:latest --push .
+### Verify changes
+
+```sh
+docker compose run --rm django python manage.py check
+docker compose run --rm django python manage.py test caim_base
 ```
+
+Contributors should branch from the fork's main branch, add focused tests, and submit a pull request with reproduction steps. Check [AGENTS.md](AGENTS.md) for agent-specific instructions.
+
+## Media and frontend
+
+Production-style S3 storage is controlled by `MEDIA_USE_S3`. The upstream architecture uses ImageKit for image transformations with CloudFront caching; `IMAGE_RESIZE_ORIGIN` and `IMAGE_RESIZE_CDN` configure the URL substitution.
+
+```html
+<img src="{{ image.photo.url|image_resize:'800x500 max' }}" />
+```
+
+Avatars use django-avatar. Comments are plaintext and use Django's `urlizetrunc` and `linebreaks` template filters. The shortlist feature adds or removes an animal for a user through an API.
+
+## Deployment and safety
+
+The inherited deployment layout targets AWS App Runner and ECR, with staging and production workflows in [.github/workflows/](.github/workflows/) and [deploy.sh](deploy.sh). These are reference files, not authorization to deploy. Treat any cloud identifiers as environment-specific; do not copy upstream account settings into a new deployment. Review the scripts and use credentials from an authorized secret store only. Keep external email, Salesforce, cloud storage and live data disabled during local tests.
+
+## License and attribution
+
+See [LICENSE.md](LICENSE.md) (MIT). Upstream project: [caim-org/caim-app](https://github.com/caim-org/caim-app).
